@@ -13,6 +13,7 @@ import ForgotPasswordPage from './pages/ForgotPasswordPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import ProviderAvailability from './pages/ProviderAvailability';
 import ProviderOverview from './pages/ProviderOverview';
+import ProviderProfile from './pages/ProviderProfile';
 import LandingPage from './pages/LandingPage';
 
 const HOME_BY_ROLE = {
@@ -66,6 +67,14 @@ export default function App() {
             element={
               <ProtectedRoute role="PROVIDER">
                 <ProviderOverview />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/provider/profile"
+            element={
+              <ProtectedRoute role="PROVIDER">
+                <ProviderProfile />
               </ProtectedRoute>
             }
           />

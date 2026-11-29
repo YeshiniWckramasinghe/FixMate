@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { initials } from '../utils/format';
 import Icon from './Icon';
+import NotificationBell from './NotificationBell';
 import '../shell.css';
 
 // Sidebar + top bar (Figma design), shared by the customer and provider sides.
@@ -125,6 +126,7 @@ export default function AppShell({
           )}
 
           <div className="fm-header-right">
+            <NotificationBell />
             <div className="fm-user-menu" ref={menuRef}>
               <button
                 type="button"

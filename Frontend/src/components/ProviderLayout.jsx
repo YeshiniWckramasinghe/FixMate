@@ -5,6 +5,7 @@ const NAV = [
   { to: '/provider/services', label: 'My services', icon: 'briefcase' },
   { to: '/provider/bookings', label: 'Bookings', icon: 'calendar' },
   { to: '/provider/availability', label: 'Availability', icon: 'clock' },
+  { to: '/provider/profile', label: 'Profile', icon: 'user' },
 ];
 
 // Provider side: Figma sidebar + top bar around the page.

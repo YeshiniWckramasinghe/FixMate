@@ -745,6 +745,11 @@
   display: inline-block;
 }
 
+/* the top bar may have no search box (provider side): keep the user menu on the right */
+.fm-header-right {
+  margin-left: auto;
+}
+
 /* user menu */
 .fm-user-menu {
   position: relative;
@@ -958,4 +963,116 @@
   .fm-quick-categories {
     display: flex;
   }
+}
+
+/* notification bell */
+.fm-bell {
+  position: relative;
+}
+.fm-notification {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #667085;
+  background: none;
+}
+.fm-notification:hover {
+  background: #f4f7fb;
+}
+.fm-notification i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 1px solid #fff;
+  right: 8px;
+  top: 7px;
+}
+.fm-notify-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(18, 33, 60, 0.12);
+  z-index: 50;
+  overflow: hidden;
+}
+.fm-notify-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 12px;
+}
+.fm-notify-head span {
+  font-size: 9px;
+  font-weight: 700;
+  color: #b42318;
+  background: #fff1f2;
+  padding: 3px 8px;
+  border-radius: 99px;
+}
+.fm-notify-list {
+  max-height: 340px;
+  overflow-y: auto;
+}
+.fm-notify-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 14px;
+  border-bottom: 1px solid #f1f3f7;
+}
+.fm-notify-item:hover {
+  background: #f7f9fc;
+}
+.fm-notify-item.fm-unread {
+  background: #f5f9ff;
+}
+.fm-notify-item b {
+  font-size: 11px;
+  color: var(--text);
+}
+.fm-notify-item span {
+  font-size: 10px;
+  color: #475467;
+}
+.fm-notify-item small {
+  font-size: 9px;
+  color: #98a2b3;
+}
+.fm-notify-empty {
+  padding: 26px 14px;
+  text-align: center;
+  font-size: 11px;
+  color: #98a2b3;
+  margin: 0;
+}
+.fm-notify-foot {
+  display: block;
+  padding: 11px 14px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--blue);
+  border-top: 1px solid #edf0f4;
+}
+.fm-notify-foot:hover {
+  background: #f7f9fc;
+}
+
+/* buttons that cannot be used right now */
+.fm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
 }
