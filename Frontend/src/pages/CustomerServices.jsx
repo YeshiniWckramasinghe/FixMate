@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import client, { apiErrorMessage } from '../api/client';
 import CustomerLayout from '../components/CustomerLayout';
 import Icon from '../components/Icon';
-import Modal from '../components/Modal';
+import Dialog from '../components/Dialog';
 import { imageUrl } from '../utils/image';
-import { formatPrice, formatTime, iconFor, initials } from '../utils/format';
+import { formatDate, formatTime, initials } from '../utils/format';
 
 const EMPTY_FORM = { bookingDate: '', bookingTime: '', address: '', notes: '' };
 
@@ -57,6 +57,7 @@ function ServiceAvatar({ service }) {
 }
 
 export default function CustomerServices() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const urlQuery = searchParams.get('q') || '';
 
@@ -75,7 +76,8 @@ export default function CustomerServices() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [toast, setToast] = useState('');
+  const [step, setStep] = useState(1); // 1 details, 2 review, 3 sent
+  const [bookedRef, setBookedRef] = useState(null); // id of the booking that was just made
 
   // Open times for the chosen date
   const [slots, setSlots] = useState(null);
@@ -213,33 +215,43 @@ export default function CustomerServices() {
     setSubmitError('');
     setForm(EMPTY_FORM);
     setSlots(null);
+    setStep(1);
+    setBookedRef(null);
   };
 
-  const submitBooking = async (e) => {
+  const closeBooking = () => setBooking(null);
+
+  // Step 1 -> 2: check the details before showing the summary
+  const reviewBooking = (e) => {
     e.preventDefault();
     if (!form.bookingTime) {
       setSubmitError('Please choose one of the available times.');
       return;
     }
+    setSubmitError('');
+    setStep(2);
+  };
+
+  // Step 2 -> 3: send the request
+  const confirmBooking = async () => {
     setSubmitting(true);
     setSubmitError('');
-    const serviceName = booking.name;
     try {
-      await client.post('/api/bookings', {
+      const { data } = await client.post('/api/bookings', {
         serviceId: booking.id,
         bookingDate: form.bookingDate,
         bookingTime: `${form.bookingTime}:00`,
         address: form.address,
         notes: form.notes,
       });
-      setBooking(null);
-      setToast(`Booked “${serviceName}”.`);
-      setTimeout(() => setToast(''), 6000);
+      setBookedRef(data?.id ?? null);
+      setStep(3);
     } catch (err) {
       setSubmitError(apiErrorMessage(err));
-      // Someone may have just taken that time, so show the up-to-date list
+      // Someone may have just taken that time, so go back and show the up-to-date list
       setForm((current) => ({ ...current, bookingTime: '' }));
       setSlotsVersion((v) => v + 1);
+      setStep(1);
     } finally {
       setSubmitting(false);
     }
@@ -250,12 +262,6 @@ export default function CustomerServices() {
 
   return (
     <CustomerLayout>
-      {toast && (
-        <div className="toast" role="status">
-          {toast} <Link to="/my-bookings">Track it in My bookings</Link>
-        </div>
-      )}
-
       <div className="fm-browse">
         <div className="fm-page-header">
           <div>
@@ -465,107 +471,201 @@ export default function CustomerServices() {
       </div>
 
       {booking && (
-        <Modal title={`Book ${booking.name}`} onClose={() => setBooking(null)}>
-          <div className="book-summary">
-            <div className="cat-icon" aria-hidden="true">
-              {booking.thumbnailUrl ? (
-                <img src={imageUrl(booking.thumbnailUrl)} alt="" />
-              ) : (
-                iconFor(booking.category)
-              )}
+        <Dialog
+          title={booking.providerName}
+          subtitle="Booking with"
+          avatar={
+            <span className="fm-avatar fm-avatar-blue" aria-hidden="true">
+              {initials(booking.providerName)}
+            </span>
+          }
+          onClose={closeBooking}
+        >
+          {step < 3 && (
+            <div className="fm-progress" aria-hidden="true">
+              <i className="fm-active" />
+              <i className={step >= 2 ? 'fm-active' : ''} />
+              <i />
             </div>
+          )}
+
+          {step === 1 && (
+            <form onSubmit={reviewBooking}>
+              <h2 className="fm-dialog-title">Tell us what you need</h2>
+              {submitError && <div className="fm-dialog-alert">{submitError}</div>}
+
+              <div className="fm-service-line">
+                <div>
+                  <b>{booking.name}</b>
+                  <span>{booking.category}</span>
+                </div>
+                <strong>LKR {Number(booking.price).toLocaleString()}</strong>
+              </div>
+
+              <div className="fm-form-stack">
+                <label>
+                  Preferred date
+                  <input
+                    type="date"
+                    required
+                    min={today}
+                    max={maxDate}
+                    value={form.bookingDate}
+                    onChange={(e) => setForm({ ...form, bookingDate: e.target.value, bookingTime: '' })}
+                  />
+                </label>
+
+                <div className="fm-field-label">
+                  <span id="bk-time-label">Preferred time</span>
+                  {!form.bookingDate ? (
+                    <p className="fm-slot-hint">Pick a date to see the available times.</p>
+                  ) : slotsLoading ? (
+                    <p className="fm-slot-hint">Checking availability…</p>
+                  ) : slotsError ? (
+                    <div className="fm-dialog-alert">{slotsError}</div>
+                  ) : slots && !slots.scheduleSet ? (
+                    <p className="fm-slot-hint">
+                      This provider hasn’t published their working hours yet, so they can’t be booked
+                      online.
+                    </p>
+                  ) : slots && slots.slots.length === 0 ? (
+                    <p className="fm-slot-hint">
+                      There are no times available on this day. Please try another date.
+                    </p>
+                  ) : slots ? (
+                    <>
+                      <div className="fm-slot-grid" role="radiogroup" aria-labelledby="bk-time-label">
+                        {slots.slots.map((slot) => (
+                          <button
+                            type="button"
+                            key={slot.time}
+                            role="radio"
+                            aria-checked={form.bookingTime === slot.time}
+                            disabled={!slot.available}
+                            className={`fm-slot ${form.bookingTime === slot.time ? 'fm-selected' : ''}`}
+                            onClick={() => setForm({ ...form, bookingTime: slot.time })}
+                          >
+                            {formatTime(slot.time)}
+                          </button>
+                        ))}
+                      </div>
+                      <p className="fm-slot-hint">
+                        Each booking takes {slots.slotMinutes} minutes.
+                        {slots.slots.some((slot) => !slot.available) &&
+                          ' Crossed-out times are already booked.'}
+                      </p>
+                    </>
+                  ) : null}
+                </div>
+
+                <label>
+                  Service address
+                  <input
+                    required
+                    placeholder="Where should the technician come?"
+                    value={form.address}
+                    onChange={(e) => setForm({ ...form, address: e.target.value })}
+                  />
+                </label>
+                <label>
+                  Describe the problem (optional)
+                  <textarea
+                    rows={3}
+                    placeholder="Share any helpful details..."
+                    value={form.notes}
+                    onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                  />
+                </label>
+              </div>
+
+              <div className="fm-dialog-actions">
+                <button type="button" className="fm-btn fm-btn-ghost" onClick={closeBooking}>
+                  Cancel
+                </button>
+                <button className="fm-btn fm-btn-primary">Review booking</button>
+              </div>
+            </form>
+          )}
+
+          {step === 2 && (
             <div>
-              <strong>{booking.name}</strong>
-              <span className="by">{booking.providerName}</span>
-            </div>
-            <div className="cat-price">{formatPrice(booking.price)}</div>
-          </div>
-
-          {submitError && <div className="alert alert-error">{submitError}</div>}
-
-          <form onSubmit={submitBooking}>
-            <div className="field">
-              <label htmlFor="bk-date">Date</label>
-              <input
-                id="bk-date"
-                type="date"
-                required
-                min={today}
-                max={maxDate}
-                value={form.bookingDate}
-                onChange={(e) => setForm({ ...form, bookingDate: e.target.value, bookingTime: '' })}
-              />
-            </div>
-
-            <div className="field">
-              <label id="bk-time-label">Time</label>
-              {!form.bookingDate ? (
-                <p className="slot-hint">Pick a date to see the available times.</p>
-              ) : slotsLoading ? (
-                <p className="slot-hint">Checking availability…</p>
-              ) : slotsError ? (
-                <div className="alert alert-error">{slotsError}</div>
-              ) : slots && !slots.scheduleSet ? (
-                <p className="slot-hint">
-                  This provider hasn’t published their working hours yet, so they can’t be booked
-                  online.
-                </p>
-              ) : slots && slots.slots.length === 0 ? (
-                <p className="slot-hint">There are no times available on this day. Please try another date.</p>
-              ) : slots ? (
-                <>
-                  <div className="slot-grid" role="radiogroup" aria-labelledby="bk-time-label">
-                    {slots.slots.map((slot) => (
-                      <button
-                        type="button"
-                        key={slot.time}
-                        role="radio"
-                        aria-checked={form.bookingTime === slot.time}
-                        disabled={!slot.available}
-                        className={`slot ${form.bookingTime === slot.time ? 'selected' : ''}`}
-                        onClick={() => setForm({ ...form, bookingTime: slot.time })}
-                      >
-                        {formatTime(slot.time)}
-                      </button>
-                    ))}
+              <h2 className="fm-dialog-title">Review your booking</h2>
+              {submitError && <div className="fm-dialog-alert">{submitError}</div>}
+              <div className="fm-summary-box">
+                <div>
+                  <span>Service</span>
+                  <b>{booking.name}</b>
+                </div>
+                <div>
+                  <span>Provider</span>
+                  <b>{booking.providerName}</b>
+                </div>
+                <div>
+                  <span>Date &amp; time</span>
+                  <b>
+                    {formatDate(form.bookingDate)}, {formatTime(form.bookingTime)}
+                  </b>
+                </div>
+                <div>
+                  <span>Address</span>
+                  <b>{form.address}</b>
+                </div>
+                {form.notes && (
+                  <div>
+                    <span>Notes</span>
+                    <b>{form.notes}</b>
                   </div>
-                  <p className="slot-hint">
-                    Each booking takes {slots.slotMinutes} minutes.
-                    {slots.slots.some((slot) => !slot.available) && ' Crossed-out times are already booked.'}
-                  </p>
-                </>
-              ) : null}
+                )}
+                <hr />
+                <div>
+                  <span>Price</span>
+                  <strong>LKR {Number(booking.price).toLocaleString()}</strong>
+                </div>
+              </div>
+              <p className="fm-info-note-box">
+                {booking.providerName} will confirm your request. You can follow it in My bookings.
+              </p>
+              <div className="fm-dialog-actions">
+                <button type="button" className="fm-btn fm-btn-ghost" onClick={() => setStep(1)}>
+                  Back
+                </button>
+                <button
+                  type="button"
+                  className="fm-btn fm-btn-primary"
+                  disabled={submitting}
+                  onClick={confirmBooking}
+                >
+                  {submitting ? 'Booking…' : 'Confirm booking'}
+                </button>
+              </div>
             </div>
-            <div className="field">
-              <label htmlFor="bk-address">Address</label>
-              <input
-                id="bk-address"
-                required
-                placeholder="Where should the technician come?"
-                value={form.address}
-                onChange={(e) => setForm({ ...form, address: e.target.value })}
-              />
-            </div>
-            <div className="field">
-              <label htmlFor="bk-notes">Notes (optional)</label>
-              <textarea
-                id="bk-notes"
-                rows={3}
-                placeholder="Anything the provider should know"
-                value={form.notes}
-                onChange={(e) => setForm({ ...form, notes: e.target.value })}
-              />
-            </div>
-            <div className="card-actions">
-              <button className="btn btn-primary" disabled={submitting}>
-                {submitting ? 'Booking…' : 'Confirm booking'}
+          )}
+
+          {step === 3 && (
+            <div className="fm-success-state">
+              <span>
+                <Icon name="check" size={32} />
+              </span>
+              <h2>Booking request sent!</h2>
+              <p>
+                Your request has been sent to {booking.providerName}. You’ll see their answer in My
+                bookings.
+              </p>
+              {bookedRef && (
+                <div className="fm-booking-ref">
+                  Booking reference <b>#FM-{String(bookedRef).padStart(4, '0')}</b>
+                </div>
+              )}
+              <button
+                type="button"
+                className="fm-btn fm-btn-primary"
+                onClick={() => navigate('/my-bookings')}
+              >
+                View my bookings
               </button>
-              <button type="button" className="btn btn-ghost" onClick={() => setBooking(null)}>
-                Cancel
-              </button>
             </div>
-          </form>
-        </Modal>
+          )}
+        </Dialog>
       )}
     </CustomerLayout>
   );
