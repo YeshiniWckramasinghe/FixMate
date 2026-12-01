@@ -1,0 +1,371 @@
+/* =============================================================
+   FixMate dialogs (pop-ups) + their form controls - Figma design.
+   Classes are prefixed "fm-" like shell.css.
+   ============================================================= */
+
+/* button variants used in dialogs and cards */
+.fm-btn-ghost {
+  background: transparent;
+  color: #475467;
+  box-shadow: none;
+}
+.fm-btn-ghost:hover {
+  background: #f4f6f8;
+}
+.fm-btn-danger {
+  background: #fff1f2;
+  color: #dc2626;
+  box-shadow: none;
+}
+
+.fm-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 13, 31, 0.6);
+  backdrop-filter: blur(5px);
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  font-family: "Inter", sans-serif;
+  color: #172033;
+}
+.fm-dialog {
+  width: min(520px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 18px;
+  padding: 26px 28px 28px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+.fm-dialog h2,
+.fm-dialog h3,
+.fm-dialog p {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  margin: 0;
+  color: inherit;
+}
+:where(.fm-dialog) button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:where(.fm-dialog) a {
+  color: inherit;
+  text-decoration: none;
+}
+.fm-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e4e9f1;
+}
+.fm-dialog-head > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.fm-dialog-head > div > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fm-dialog-head small {
+  color: #98a2b3;
+  font-size: 9px;
+}
+.fm-dialog-head h3 {
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fm-dialog-close {
+  background: #f4f6f8;
+  color: #667085;
+  border: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.fm-dialog-close:hover {
+  background: #e9edf3;
+}
+.fm-dialog-title {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  margin: 22px 0 16px !important;
+}
+
+.fm-progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 20px;
+}
+.fm-progress i {
+  height: 3px;
+  border-radius: 3px;
+  background: #e7ebf1;
+}
+.fm-progress i.fm-active {
+  background: #2563eb;
+}
+.fm-progress + .fm-dialog-title {
+  margin-top: 18px !important;
+}
+
+.fm-dialog-alert {
+  background: #fff1f2;
+  color: #b42318;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+/* form controls */
+.fm-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.fm-form-stack label,
+.fm-field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #344054;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 0;
+}
+.fm-form-stack input,
+.fm-form-stack textarea,
+.fm-form-stack select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dce2ea;
+  border-radius: 8px;
+  background: #fff;
+  color: #344054;
+  outline: none;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  transition: 0.2s;
+}
+.fm-form-stack textarea {
+  resize: vertical;
+}
+.fm-form-stack input:focus,
+.fm-form-stack textarea:focus,
+.fm-form-stack select:focus {
+  border-color: #7ba5f8;
+  box-shadow: 0 0 0 3px #eff6ff;
+}
+
+.fm-service-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #f7f9fc;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+}
+.fm-service-line div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fm-service-line b {
+  font-size: 12px;
+}
+.fm-service-line span {
+  color: #667085;
+  font-size: 10px;
+  margin-top: 2px;
+}
+.fm-service-line strong {
+  color: #2563eb;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* time slots */
+.fm-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 7px;
+}
+.fm-slot {
+  border: 1px solid #dce2ea;
+  background: #fff;
+  border-radius: 8px;
+  padding: 9px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #344054;
+  transition: 0.15s;
+}
+.fm-slot:hover:not(:disabled) {
+  border-color: #7ba5f8;
+  background: #f5f9ff;
+}
+.fm-slot.fm-selected,
+.fm-slot.fm-selected:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+.fm-slot:disabled {
+  background: #f4f6f8;
+  color: #b4bcc9;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+.fm-slot-hint {
+  color: #667085;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* review step + success */
+.fm-summary-box {
+  background: #f7f9fc;
+  border-radius: 10px;
+  padding: 17px;
+}
+.fm-summary-box > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 10px 0;
+}
+.fm-summary-box span {
+  color: #667085;
+  font-size: 10px;
+  flex: none;
+}
+.fm-summary-box b {
+  font-size: 10px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.fm-summary-box strong {
+  color: #2563eb;
+  font-size: 15px;
+}
+.fm-summary-box hr {
+  border: 0;
+  border-top: 1px solid #e2e7ee;
+  margin: 12px 0;
+}
+.fm-info-note-box {
+  background: #eff6ff;
+  color: #3b5c8b;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 10px;
+  line-height: 1.5;
+  margin-top: 12px !important;
+}
+.fm-dialog-actions {
+  border-top: 1px solid #e4e9f1;
+  margin-top: 23px;
+  padding-top: 17px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+}
+.fm-success-state {
+  text-align: center;
+  padding: 26px 8px 4px;
+}
+.fm-success-state > span {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: auto;
+  background: #dcfce7;
+  color: #16a34a;
+}
+.fm-success-state h2 {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin: 20px 0 8px;
+}
+.fm-success-state p {
+  color: #667085;
+  font-size: 12px;
+  line-height: 1.6;
+  max-width: 330px;
+  margin: 0 auto 20px;
+}
+.fm-booking-ref {
+  background: #f5f7fa;
+  border-radius: 8px;
+  padding: 11px;
+  margin: 0 auto 18px;
+  font-size: 10px;
+  max-width: 330px;
+}
+.fm-booking-ref b {
+  margin-left: 4px;
+}
+
+/* star picker in the review dialog */
+.fm-star-input {
+  display: flex;
+  gap: 4px;
+}
+.fm-star-input button {
+  background: none;
+  border: 0;
+  padding: 2px;
+  color: #d0d5dd;
+  line-height: 0;
+}
+.fm-star-input button.fm-on {
+  color: #f59e0b;
+}
+.fm-star-input button.fm-on svg {
+  fill: #fbbf24;
+}
+.fm-star-input svg {
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 560px) {
+  .fm-dialog {
+    padding: 22px 18px;
+  }
+  .fm-dialog-backdrop {
+    padding: 10px;
+  }
+}

@@ -1,0 +1,251 @@
+/* =============================================================
+   Customer "My bookings" page - Figma design.
+   Classes are prefixed "fm-" like shell.css / provider.css (the tabs and
+   status badges come from provider.css).
+   ============================================================= */
+.fm-bookings .fm-toolbar {
+  margin-bottom: 18px;
+}
+.fm-booking-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fm-booking-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.fm-booking-card-head {
+  padding: 12px 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #fafbfc;
+  border-bottom: 1px solid var(--line);
+}
+.fm-booking-card-head > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fm-booking-card-head span,
+.fm-booking-card-head small {
+  color: #7d8797;
+  font-size: 9px;
+}
+.fm-booking-body {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 55px 1.4fr 1fr 100px;
+  gap: 17px;
+  align-items: center;
+}
+.fm-date-tile {
+  width: 49px;
+  height: 53px;
+  background: #eff6ff;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue);
+}
+.fm-date-tile b {
+  font-size: 18px;
+  line-height: 1.1;
+}
+.fm-date-tile span {
+  font-size: 8px;
+  font-weight: 700;
+}
+.fm-booking-service {
+  min-width: 0;
+}
+.fm-booking-service h3 {
+  font-size: 12px;
+  margin: 0 0 7px;
+}
+.fm-booking-service p {
+  margin: 4px 0;
+  font-size: 9px;
+  color: #7b8494;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.fm-booking-person {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-left: 1px solid var(--line);
+  padding-left: 17px;
+  min-width: 0;
+}
+.fm-booking-person div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.fm-booking-person b {
+  font-size: 10px;
+}
+.fm-booking-person small {
+  color: #98a2b3;
+  font-size: 8px;
+  margin: 3px 0;
+}
+.fm-booking-person .fm-stars {
+  font-size: 9px;
+}
+.fm-booking-price {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+.fm-booking-price small {
+  color: #98a2b3;
+  font-size: 8px;
+}
+.fm-booking-price b {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* progress of an active booking */
+.fm-status-track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 15px 30px;
+  background: #fbfcfd;
+  border-block: 1px solid var(--line);
+}
+.fm-status-track div {
+  position: relative;
+  text-align: center;
+}
+.fm-status-track div:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  width: calc(100% - 28px);
+  left: calc(50% + 14px);
+  border-top: 2px solid #e4e8ee;
+}
+.fm-status-track div.fm-done:not(:last-child)::after {
+  border-color: var(--blue);
+}
+.fm-status-track i {
+  width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8ecf1;
+  color: #8d97a6;
+  font-style: normal;
+  font-size: 8px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+.fm-status-track i.fm-done {
+  background: var(--blue);
+  color: #fff;
+}
+.fm-status-track .fm-current i {
+  box-shadow: 0 0 0 4px #dbeafe;
+}
+.fm-status-track span {
+  display: block;
+  font-size: 8px;
+  margin-top: 5px;
+  color: #8892a2;
+}
+.fm-status-closed {
+  padding: 12px 17px;
+  background: #fbfcfd;
+  border-block: 1px solid var(--line);
+  color: #667085;
+  font-size: 10px;
+}
+.fm-booking-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 17px;
+}
+.fm-booking-actions .fm-btn {
+  height: 32px;
+  font-size: 9px;
+}
+.fm-booking-actions small {
+  color: #667085;
+  font-size: 10px;
+}
+
+.fm-empty-state {
+  text-align: center;
+  padding: 70px 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.fm-empty-state > span {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--blue-50);
+  color: var(--blue);
+  margin: auto;
+}
+.fm-empty-state h3 {
+  font-size: 14px;
+  margin: 16px 0 6px;
+}
+.fm-empty-state p {
+  color: var(--muted);
+  font-size: 10px;
+  margin: 0 0 18px;
+}
+.fm-booking-skeleton {
+  height: 190px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(90deg, #fff 25%, #f2f5f9 50%, #fff 75%);
+  background-size: 200% 100%;
+  animation: fm-shimmer 1.2s infinite linear;
+}
+
+@media (max-width: 960px) {
+  .fm-booking-body {
+    grid-template-columns: 55px 1fr 100px;
+  }
+  .fm-booking-person {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .fm-booking-body {
+    grid-template-columns: 48px 1fr;
+  }
+  .fm-booking-price {
+    grid-column: 2;
+    text-align: left;
+  }
+  .fm-status-track {
+    padding-inline: 10px;
+  }
+  .fm-booking-actions {
+    justify-content: stretch;
+  }
+  .fm-booking-actions .fm-btn {
+    flex: 1;
+  }
+}
