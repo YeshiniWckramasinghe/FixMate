@@ -9,6 +9,7 @@ import Icon from './Icon';
 //   provider -> booking requests that are still waiting for an answer
 //   customer -> bookings the provider has accepted, declined, completed or cancelled
 //               (a red dot shows until the bell has been opened since the change)
+//   admin    -> providers that signed up and are waiting to be approved
 
 const REFRESH_MS = 60000;
 const MAX_SHOWN = 6;
@@ -57,8 +58,24 @@ export default function NotificationBell() {
   const bookingsRef = useRef([]); // the latest list, used when the bell is opened
 
   const load = useCallback(async () => {
-    if (role !== 'PROVIDER' && role !== 'CUSTOMER') return;
+    if (!['PROVIDER', 'CUSTOMER', 'ADMIN'].includes(role)) return;
     try {
+      if (role === 'ADMIN') {
+        const { data } = await client.get('/api/admin/users');
+        const waiting = data.filter((u) => u.role === 'PROVIDER' && !u.approved).sort((a, b) => b.id - a.id);
+        setItems(
+          waiting.map((u) => ({
+            id: u.id,
+            title: 'Provider awaiting approval',
+            text: u.name,
+            meta: u.email,
+            to: '/admin/users?status=pending',
+            unread: true,
+          })),
+        );
+        setUnread(waiting.length);
+        return;
+      }
       if (role === 'PROVIDER') {
         const { data } = await client.get('/api/bookings/provider');
         const pending = data.filter((b) => b.status === 'PENDING').sort((a, b) => b.id - a.id);
@@ -127,7 +144,7 @@ export default function NotificationBell() {
     };
   }, [open]);
 
-  if (role !== 'PROVIDER' && role !== 'CUSTOMER') return null;
+  if (!['PROVIDER', 'CUSTOMER', 'ADMIN'].includes(role)) return null;
 
   const toggle = () => {
     const next = !open;
@@ -142,7 +159,10 @@ export default function NotificationBell() {
     }
   };
 
-  const allLink = role === 'PROVIDER' ? '/provider/bookings' : '/my-bookings';
+  const allLink =
+    role === 'ADMIN' ? '/admin/users?status=pending' : role === 'PROVIDER' ? '/provider/bookings' : '/my-bookings';
+  const allLabel =
+    role === 'ADMIN' ? 'Review providers' : role === 'PROVIDER' ? 'View all bookings' : 'View my bookings';
 
   return (
     <div className="fm-bell" ref={bellRef}>
@@ -186,7 +206,7 @@ export default function NotificationBell() {
             </div>
           )}
           <Link to={allLink} className="fm-notify-foot" onClick={() => setOpen(false)}>
-            {role === 'PROVIDER' ? 'View all bookings' : 'View my bookings'}
+            {allLabel}
           </Link>
         </div>
       )}
