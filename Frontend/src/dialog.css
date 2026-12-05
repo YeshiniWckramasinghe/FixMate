@@ -369,3 +369,80 @@
     padding: 10px;
   }
 }
+
+/* ---------------- service pop-up extras ---------------- */
+.fm-dialog-head .fm-dialog-description {
+  margin-top: 3px;
+  font-size: 10px;
+  color: #667085;
+}
+.fm-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.fm-form-stack input[readonly] {
+  background: #f7f9fc;
+  color: #667085;
+  cursor: not-allowed;
+}
+.fm-thumb-field {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.fm-thumb-preview {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f4f6f8;
+  border: 1px solid #e4e9f1;
+  display: grid;
+  place-items: center;
+  color: #98a2b3;
+  font-size: 9px;
+  font-weight: 400;
+}
+.fm-thumb-preview.fm-empty {
+  border-style: dashed;
+  border-color: #cfd7e3;
+}
+.fm-thumb-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fm-thumb-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.fm-thumb-buttons {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.fm-thumb-buttons .fm-btn {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 10px;
+}
+.fm-thumb-hint {
+  font-size: 9px;
+  font-weight: 400;
+  color: #667085;
+  line-height: 1.5;
+  margin: 0;
+}
+.fm-thumb-hidden-input {
+  display: none;
+}
+@media (max-width: 560px) {
+  .fm-form-row {
+    grid-template-columns: 1fr;
+  }
+}

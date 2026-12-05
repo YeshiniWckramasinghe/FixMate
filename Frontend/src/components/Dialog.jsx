@@ -5,9 +5,10 @@ import '../dialog.css';
 // Pop-up window in the Figma style.
 //   title    - heading in the top row
 //   subtitle - small text above the title
+//   description - small text under the title
 //   avatar   - optional element shown to the left of the title
 //   onClose  - called for the X button, a click on the dark background, or Escape
-export default function Dialog({ title, subtitle, avatar, onClose, children }) {
+export default function Dialog({ title, subtitle, description, avatar, onClose, children }) {
   const titleId = useId();
 
   useEffect(() => {
@@ -34,6 +35,7 @@ export default function Dialog({ title, subtitle, avatar, onClose, children }) {
             <div>
               {subtitle && <small>{subtitle}</small>}
               <h3 id={titleId}>{title}</h3>
+              {description && <small className="fm-dialog-description">{description}</small>}
             </div>
           </div>
           <button type="button" className="fm-dialog-close" aria-label="Close" onClick={onClose}>

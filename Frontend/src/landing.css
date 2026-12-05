@@ -1153,3 +1153,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* success message in the password pop-ups */
+.lp-auth-success {
+  background: #ecfdf3;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.lp-auth-success strong {
+  font-weight: 700;
+}

@@ -1,14 +1,23 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import client, { apiErrorMessage } from '../api/client';
 import Icon from '../components/Icon';
-import Modal from '../components/Modal';
+import Dialog from '../components/Dialog';
 import ProviderLayout from '../components/ProviderLayout';
 import { imageUrl, resizeImage } from '../utils/image';
-import '../thumbnail.css';
 import '../provider.css';
 
 const EMPTY_FORM = { name: '', description: '', category: '', price: '' };
+
+// Offered while typing a category (it is still free text, so anything can be entered)
+const DEFAULT_CATEGORIES = [
+  'Electrician',
+  'Plumber',
+  'AC Technician',
+  'Cleaning',
+  'Computer Repair',
+  'Appliance Repair',
+];
 
 // Pick an icon for a (free-text) category name when a service has no thumbnail
 function categoryIcon(category = '') {
@@ -188,6 +197,11 @@ export default function ProviderServices() {
     }
   };
 
+  const categorySuggestions = useMemo(
+    () => [...new Set([...services.map((x) => x.category), ...DEFAULT_CATEGORIES])].filter(Boolean),
+    [services],
+  );
+
   return (
     <ProviderLayout>
       <div className="fm-dash">
@@ -302,83 +316,103 @@ export default function ProviderServices() {
       </div>
 
       {showForm && (
-        <Modal title={editing ? 'Edit service' : 'Add a new service'} onClose={closeForm}>
-          {formError && <div className="alert alert-error">{formError}</div>}
-          <form onSubmit={submit}>
-            <div className="field">
-              <label htmlFor="svc-name">Service name</label>
+        <Dialog
+          title={editing ? 'Edit service' : 'Add a new service'}
+          description={
+            editing
+              ? 'Update what customers see for this service.'
+              : 'Create a service customers can book.'
+          }
+          onClose={closeForm}
+        >
+          <form className="fm-form-stack" onSubmit={submit} style={{ marginTop: 20 }}>
+            {formError && <div className="fm-dialog-alert">{formError}</div>}
+
+            <label>
+              Service name
               <input
-                id="svc-name"
                 required
+                autoFocus
+                placeholder="e.g. Ceiling fan installation"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
               />
-            </div>
-            <div className="field">
-              <label htmlFor="svc-category">Category</label>
+            </label>
+
+            <label>
+              Category
               <input
-                id="svc-category"
                 required
+                list="svc-categories"
                 placeholder="e.g. Electrician, Plumber, Cleaning"
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
               />
+              <datalist id="svc-categories">
+                {categorySuggestions.map((c) => (
+                  <option key={c} value={c} />
+                ))}
+              </datalist>
+            </label>
+
+            <div className="fm-form-row">
+              <label>
+                Base price (LKR)
+                <input
+                  type="number"
+                  min="1"
+                  step="0.01"
+                  required
+                  placeholder="2500"
+                  value={form.price}
+                  onChange={(e) => setForm({ ...form, price: e.target.value })}
+                />
+              </label>
+              <label title="Every booking takes one slot. Change the length of a slot on the Availability page.">
+                Duration
+                <input readOnly value={`${slotMinutes} min`} />
+              </label>
             </div>
-            <div className="field">
-              <label htmlFor="svc-description">Description</label>
+
+            <label>
+              Description
               <textarea
-                id="svc-description"
                 rows={3}
+                placeholder="Describe what's included..."
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
               />
-            </div>
-            <div className="field">
-              <label htmlFor="svc-price">Price (Rs.)</label>
-              <input
-                id="svc-price"
-                type="number"
-                min="1"
-                step="0.01"
-                required
-                value={form.price}
-                onChange={(e) => setForm({ ...form, price: e.target.value })}
-              />
-            </div>
+            </label>
 
-            <div className="field">
-              <label>Thumbnail (optional)</label>
-              <div className="thumb-field">
-                {preview ? (
-                  <div className="thumb-preview">
-                    <img src={preview} alt="Thumbnail preview" />
-                  </div>
-                ) : (
-                  <div className="thumb-preview empty">No image</div>
-                )}
-                <div className="thumb-side">
-                  <div className="thumb-buttons">
+            <div className="fm-field-label">
+              <span>Thumbnail (optional)</span>
+              <div className="fm-thumb-field">
+                <div className={`fm-thumb-preview ${preview ? '' : 'fm-empty'}`}>
+                  {preview ? <img src={preview} alt="Thumbnail preview" /> : 'No image'}
+                </div>
+                <div className="fm-thumb-side">
+                  <div className="fm-thumb-buttons">
                     <button
                       type="button"
-                      className="btn btn-ghost btn-sm"
+                      className="fm-btn fm-btn-secondary"
                       onClick={() => fileInput.current?.click()}
                     >
                       {preview ? 'Change image' : 'Choose image'}
                     </button>
                     {preview && (
-                      <button type="button" className="btn btn-danger btn-sm" onClick={onRemoveThumb}>
+                      <button type="button" className="fm-btn fm-btn-danger" onClick={onRemoveThumb}>
                         Remove
                       </button>
                     )}
                   </div>
-                  <p className="thumb-hint">
+                  <p className="fm-thumb-hint">
                     JPG, PNG or WebP. It is resized for you, and customers see it next to your
                     service.
                   </p>
                 </div>
                 <input
                   ref={fileInput}
-                  className="thumb-hidden-input"
+                  className="fm-thumb-hidden-input"
                   type="file"
                   accept="image/jpeg,image/png,image/webp,image/gif"
                   onChange={onPickFile}
@@ -386,16 +420,16 @@ export default function ProviderServices() {
               </div>
             </div>
 
-            <div className="card-actions">
-              <button className="btn btn-primary" disabled={submitting}>
-                {submitting ? 'Saving…' : editing ? 'Save changes' : 'Add service'}
-              </button>
-              <button type="button" className="btn btn-ghost" onClick={closeForm}>
+            <div className="fm-dialog-actions">
+              <button type="button" className="fm-btn fm-btn-ghost" onClick={closeForm}>
                 Cancel
+              </button>
+              <button className="fm-btn fm-btn-primary" disabled={submitting}>
+                {submitting ? 'Saving…' : editing ? 'Save changes' : 'Add service'}
               </button>
             </div>
           </form>
-        </Modal>
+        </Dialog>
       )}
     </ProviderLayout>
   );

@@ -9,8 +9,6 @@ import ProviderBookings from './pages/ProviderBookings';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminUsers from './pages/AdminUsers';
 import AdminBookings from './pages/AdminBookings';
-import ForgotPasswordPage from './pages/ForgotPasswordPage';
-import ResetPasswordPage from './pages/ResetPasswordPage';
 import ProviderAvailability from './pages/ProviderAvailability';
 import ProviderOverview from './pages/ProviderOverview';
 import ProviderProfile from './pages/ProviderProfile';
@@ -42,8 +40,8 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<LandingPage auth="login" />} />
           <Route path="/register" element={<LandingPage auth="register" />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-          <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route path="/forgot-password" element={<LandingPage auth="forgot" />} />
+          <Route path="/reset-password" element={<LandingPage auth="reset" />} />
 
           <Route
             path="/services"
