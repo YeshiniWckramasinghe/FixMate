@@ -76,16 +76,7 @@ A full-stack home service booking platform. Customers find verified electricians
   </tr>
 </table>
 
-### Admin
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/11-admin-dashboard.png" alt="Admin dashboard"><br><sub><b>Admin dashboard</b>: platform stats and booking activity</sub></td>
-    <td width="50%"><img src="docs/screenshots/12-admin-users.png" alt="Users and providers"><br><sub><b>Users and providers</b>: approve providers, enable or disable accounts</sub></td>
-  </tr>
-</table>
-
----
 
 ## Features
 
@@ -104,11 +95,6 @@ A full-stack home service booking platform. Customers find verified electricians
 - **Availability**: set weekly working hours on a calendar-style page, with quick presets and validation
 - Notification bell for new booking requests
 
-### 🔐 Admin
-- **Dashboard**: user, provider, service and booking counts, a bookings-per-month chart, bookings by category and recent bookings
-- **Users and providers**: search, filter by role and status, approve new providers, enable or disable accounts
-- **Bookings**: search and filter every booking on the platform and **export the list to CSV**
-- Notification bell for providers waiting for approval
 
 ### 🔒 Accounts and security
 - Registration for customers and providers (providers need admin approval before they can list services)
