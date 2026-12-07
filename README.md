@@ -68,7 +68,7 @@ A full-stack home service booking platform. Customers find verified electricians
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/provider-overview.png" alt="Provider overview"><br><sub><b>Overview</b>: today's schedule, earnings, completion rate and rating</sub></td>
-    <td width="50%"><img src="docs/screenshots/08-provider-services.png" alt="My services"><br><sub><b>My services</b>: pricing, thumbnails and status</sub></td>
+    <td width="50%"><img src="docs/screenshots/provider-services.png" alt="My services"><br><sub><b>My services</b>: pricing, thumbnails and status</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="docs/screenshots/provider-bookings.png" alt="Manage bookings"><br><sub><b>Manage bookings</b>: accept, reject, complete or cancel</sub></td>
