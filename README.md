@@ -45,8 +45,8 @@ A full-stack home service booking platform. Customers find verified electricians
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/01-landing.png" alt="Landing page"><br><sub><b>Landing page</b>: hero, services, top professionals and how it works</sub></td>
-    <td width="50%"><img src="docs/screenshots/02-register.png" alt="Create account pop-up"><br><sub><b>Create account</b>: customer or professional</sub></td>
+    <td width="50%"><img src="docs/screenshots/landing.png" alt="Landing page"><br><sub><b>Landing page</b>: hero, services, top professionals and how it works</sub></td>
+    <td width="50%"><img src="docs/screenshots/register.png" alt="Create account pop-up"><br><sub><b>Create account</b>: customer or professional</sub></td>
   </tr>
 </table>
 
@@ -54,12 +54,12 @@ A full-stack home service booking platform. Customers find verified electricians
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/03-customer-browse.png" alt="Browse services"><br><sub><b>Browse services</b>: search, category tiles, price and rating filters</sub></td>
-    <td width="50%"><img src="docs/screenshots/04-booking-dialog.png" alt="Booking pop-up"><br><sub><b>Booking pop-up</b>: date, available time slots, address and notes</sub></td>
+    <td width="50%"><img src="docs/screenshots/customer-browse.png" alt="Browse services"><br><sub><b>Browse services</b>: search, category tiles, price and rating filters</sub></td>
+    <td width="50%"><img src="docs/screenshots/booking-dialog.png" alt="Booking pop-up"><br><sub><b>Booking pop-up</b>: date, available time slots, address and notes</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/05-my-bookings.png" alt="My bookings"><br><sub><b>My bookings</b>: progress from Pending to Completed</sub></td>
-    <td width="50%"><img src="docs/screenshots/06-review.png" alt="Review pop-up"><br><sub><b>Leave a review</b> after a completed job</sub></td>
+    <td width="50%"><img src="docs/screenshots/my-bookings.png" alt="My bookings"><br><sub><b>My bookings</b>: progress from Pending to Completed</sub></td>
+    <td width="50%"><img src="docs/screenshots/review.png" alt="Review pop-up"><br><sub><b>Leave a review</b> after a completed job</sub></td>
   </tr>
 </table>
 
@@ -67,12 +67,12 @@ A full-stack home service booking platform. Customers find verified electricians
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/07-provider-overview.png" alt="Provider overview"><br><sub><b>Overview</b>: today's schedule, earnings, completion rate and rating</sub></td>
+    <td width="50%"><img src="docs/screenshots/provider-overview.png" alt="Provider overview"><br><sub><b>Overview</b>: today's schedule, earnings, completion rate and rating</sub></td>
     <td width="50%"><img src="docs/screenshots/08-provider-services.png" alt="My services"><br><sub><b>My services</b>: pricing, thumbnails and status</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/09-provider-bookings.png" alt="Manage bookings"><br><sub><b>Manage bookings</b>: accept, reject, complete or cancel</sub></td>
-    <td width="50%"><img src="docs/screenshots/10-provider-availability.png" alt="Availability"><br><sub><b>Availability</b>: weekly working hours on a calendar</sub></td>
+    <td width="50%"><img src="docs/screenshots/provider-bookings.png" alt="Manage bookings"><br><sub><b>Manage bookings</b>: accept, reject, complete or cancel</sub></td>
+    <td width="50%"><img src="docs/screenshots/provider-availability.png" alt="Availability"><br><sub><b>Availability</b>: weekly working hours on a calendar</sub></td>
   </tr>
 </table>
 
